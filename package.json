@@ -1,8 +1,9 @@
 {
-  "name": "tria-oracle", "version": "0.2.0", "type": "module", "private": true,
+  "name": "tria-oracle", "version": "0.21.0", "type": "module", "private": true,
   "description": "圣城志 · 三牌生谕",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "corpus": "node scripts/corpus.mjs && python3 scripts/pack.py",
     "test": "node --test tests/*.test.mjs",
     "start": "python3 -m http.server 8080 --bind 127.0.0.1"
   },

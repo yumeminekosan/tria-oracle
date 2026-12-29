@@ -1,15 +1,9 @@
 import fs from 'node:fs';
-import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import vm from 'node:vm';
-const root=fileURLToPath(new URL('../',import.meta.url));
-const read=p=>fs.readFileSync(resolve(root,p),'utf8');
-const json=p=>JSON.parse(read(p));
-const terms=read('data/voices.txt').trim().split(/\r?\n/).filter(s=>s && s[0]!=='#').map(line=>line.split('|'));
-if(terms.length!==66||terms.some(t=>t.length!==6||t.some(e=>!e.trim())))throw new Error('意象词库不完整');
-const dataset={BOOK:json('data/citadel-v0.1.json'),SEALS:json('data/seal.json'),VOICES:Array.from({length:22},(_,i)=>terms.slice(3*i,3*i+3))};
+import {root,read,dataset} from './load.mjs';
 const data=Object.entries(dataset).map(([n,value])=>'const '+n+'='+JSON.stringify(value).replaceAll('<','\\u003c')+';').join('\n');
-const script='(()=>{\n"use strict";\n'+data+'\n'+['engine','art','app'].map(f=>read('src/'+f+'.js').replace(/^export /gm,'')).join('\n')+'\n})();';
+const script='(()=>{\n"use strict";\n'+data+'\n'+['engine','art','catalog','app'].map(f=>read('src/'+f+'.js').replace(/^export /gm,'')).join('\n')+'\n})();';
 new vm.Script(script);
 const font=fs.readFileSync(resolve(root,'src/TriaSong.woff2')).toString('base64');
 const style=read('src/style.css').replace('FONT_DATA',font);
@@ -18,4 +12,4 @@ if(/<script\b[^>]+src=/.test(html)||html.match(/<\/script>/gi)?.length!==1)throw
 if(process.argv.includes('--check')){
  if(read('index.html')!==html)throw new Error('请先执行 npm run build');
 }else fs.writeFileSync(resolve(root,'index.html'),html);
-console.log('v0.2.0 · standalone UTF-8 page · '+Buffer.byteLength(html)+' bytes');
+console.log('v0.21.0 · standalone UTF-8 page · '+Buffer.byteLength(html)+' bytes');

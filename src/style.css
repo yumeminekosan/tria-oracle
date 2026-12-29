@@ -304,3 +304,46 @@ textarea{border:1px solid var(--rule);padding:15px;background:#f9f6ec;border-rad
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+/* 长篇的分行由正文保留，原文和短谕共用牌阵。 */
+.home-examples,.volume-nav,.text-tools,.quick-books,.list-pages,#searchAll{display:flex;align-items:center;justify-content:center;gap:14px}
+.home-examples i{width:1px;height:13px;background:var(--rule);margin-top:10px}
+.oracle-text{font-size:clamp(17px,1.4vw,20px);letter-spacing:.024em;line-height:1.93}
+.oracle-text p{white-space:pre-line;text-wrap:pretty}
+.oracle-text p+p{margin-top:.84em}
+.text-tools{justify-content:space-between;margin-top:10px}
+.text-tools .linkbtn{font-size:13px;color:var(--red)}
+.reading-body .result-controls{margin-top:10px}
+.library>h1{font-size:clamp(23px,3vw,36px);letter-spacing:.055em;margin:18px 0}
+.volume-nav{gap:12px;margin:0 auto 30px}
+.volume-nav .basic{min-height:42px;font-size:14px}
+.library .eyebrow{letter-spacing:1px}
+.library .meta{margin:11px auto 8px;gap:14px}
+.library #nItems{margin-right:auto}
+.library .meta .linkbtn,.all-download{font-size:13px;color:var(--red);text-decoration:none}
+.all-download:hover{text-decoration:underline}
+#sheet .search{width:100%;max-width:none}
+#sheet .quick-books{justify-content:space-around;margin:0 0 8px;background:#efe8d8}
+#sheet .neighbor small{min-width:5.7em;text-align:left}
+#sheet .list-pages{justify-content:space-between;font-size:12px}
+#sheet .list-pages button:disabled{opacity:.45;cursor:default}
+#searchAll .major{flex:none;min-height:44px}
+#matches .neighbor{font-family:var(--serif);font-size:16px}
+#matches .neighbor small{font:12px var(--sans)}
+@media(max-width:560px){
+ .volume-nav{gap:8px;margin-bottom:22px}
+ .volume-nav .basic{padding:6px 12px;gap:5px}
+ .library .filterbar button{font-size:13px}
+ .library>h1{font-size:clamp(19px,5.55vw,25px)}
+ .oracle-text{font-size:17px;line-height:1.95}
+ .meta .linkbtn,.library .meta .linkbtn,.all-download,.library #nItems{font-size:12px}
+ .home-examples{gap:10px}
+ .home-examples .continue{font-size:13px;gap:4px}
+}
+@media(max-width:375px){
+ .volume-nav .basic{padding:6px 9px;font-size:13px}
+ .volume-nav .basic svg{display:none}
+ .library .meta{gap:8px}
+ .home-examples .continue{font-size:12px}
+ .home-examples{gap:7px}
+}

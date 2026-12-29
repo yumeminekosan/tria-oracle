@@ -1,14 +1,15 @@
 const $=sel=>document.querySelector(sel);
 const app=$('#app'), sheet=$('#sheet'), sheetInner=$('#sheetInner');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
-const read=makeReader(BOOK,VOICES);
+const read=makeReader(BOOK,VOICES,STORIES);
 const examples=BOOK.oracles[9].readings[0].order;
 const cardName=no=>BOOK.arcana[no].name;
 const roleNames=['起因','转折','余响'];
 const which=(no,state)=>cardName(no)+' · '+stateName[state];
 const KEY='tria-oracle.local.v02';
 let ephemeral=false,stored={history:[],saved:[],last:null};
-let active,route='home',mode='citadel',draft='',question='',from='home',original='',currentSession=false;
+let active,route='home',mode='all',draft='',question='',from='home',original='',currentSession=false;
+let brief=false;
 let midFilter='all',searchTerm='',shelf='history',pending,returnFocus,noticeTimer,animId=0;
 const shape=h=>Array.isArray(h)?h.filter(x=>x&&decode(x.key)&&Number.isFinite(x.time)&&x.time>0&&x.time<8.64e15):[];
 try{
@@ -58,25 +59,26 @@ function tabGroup(items,action,on,label,cls=''){
 function renderHome(reset=true){
  route='home';topNav('home');updateHash();document.title='圣城志 · 三牌生谕';
  const all=mode==='all';
- const show=all?'从 22 张大阿卡那中抽出三张，读它们的故事。':'皇帝、高塔与审判，交织成八十一种命运。';
+ const show=all?'22 张大阿卡那，1,540 卷双向故事。':'皇帝、高塔与审判，交织成八十一种命运。';
  const last=stored.last?read(decode(stored.last)):null;
  app.innerHTML='<section class="landing"><div class="sky">'+sky()+'</div><div class="horizon">'+horizon()+'</div>'+
  '<div class="home-content">'+
  '<div class="intro"><h1>三牌生谕</h1><p>'+show+'</p></div>'+
  '<div class="spread" aria-label="牌阵">'+[0,1,2].map(i=>button('draw',tarotArt(i,all),'tarot slot'+i,
  'aria-label="抽取三张，'+(all?'全牌组':cardName(CORE[i]))+'"'+(i!==1?' tabindex="-1"':''))).join('')+'</div>'+
- '<div class="home-tools">'+tabGroup([['citadel','圣城卷'],['all','全牌组']],'mode',mode,'抽牌范围','mode')+
+ '<div class="home-tools">'+tabGroup([['all','全牌组'],['citadel','圣城卷']],'mode',mode,'抽牌范围','mode')+
  '<div class="askline">'+button('question',icon('pen',15)+'<span>'+esc(draft||'写下你的问题（可选）')+'</span>','ask')+'</div>'+
  '<div class="action-row">'+button('draw',icon('star',21)+'抽取三张','major draw')+
  button('setup',icon('tune',18)+'自选牌阵','basic')+'</div>'+
- (last?button('last','继续阅读 · '+esc(last.title)+icon('right',14),'continue'):button('sample','试读「不落的毁灭圣城」'+icon('right',14),'continue'))+
+ '<div class="home-examples">'+(last?button('last','继续阅读 · '+esc(last.title)+icon('right',14),'continue'):
+ button('sea','不肯退潮的锁链'+icon('right',14),'continue')+'<i></i>'+button('sample','不落的毁灭圣城'+icon('right',14),'continue'))+'</div>'+
  '</div></div></section>';focusTop(reset);
 }
 function takeDraw(){
  if(route==='drawing')return;
  lastDrawMode=mode;
  const hand=draw(mode), key=code(hand);
- original=key;question=draft;draft='';currentSession=true;from='home';
+ brief=false;original=key;question=draft;draft='';currentSession=true;from='home';
  stored.history.unshift({key,time:Date.now()});stored.history=stored.history.slice(0,80);stored.last=key;save();
  const token=++animId;
  if(route==='home'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -85,14 +87,14 @@ function takeDraw(){
  }else showReading(hand);
 }
 function enter(h,origin='home',useQ=false){
- from=origin;currentSession=false;question=useQ?draft:'';if(useQ)draft='';
+ brief=false;from=origin;currentSession=false;question=useQ?draft:'';if(useQ)draft='';
  original=code(h);showReading(h);
 }
 function glyphTile(c,index){
  return '<span class="glyph">'+glyph(c.no)+'</span><span><small>'+roleNames[index]+'　'+stateName[c.state]+'</small><strong>'+cardName(c.no)+'</strong></span>';
 }
 function describeKind(o){
- return o.kind==='citadel'?'圣城卷　/　第 '+pad(o.number)+' 谕':o.kind==='extra'?'卷外　/　手写短谕':'全牌组　/　意象试读';
+ return originLabel[o.kind]+'　/　第 '+pad(o.number)+' 谕';
 }
 function showReading(hand,jump=true,focus=''){
  active=hand;route='result';topNav(from);updateHash(code(hand));
@@ -110,9 +112,10 @@ function showReading(hand,jump=true,focus=''){
   '<div class="small-orn">✦</div><p class="return-q">'+esc(r.question)+'</p></article>'+
   '<div class="reading-body">'+(question?'<p class="own-q">「'+esc(question)+'」</p>':'')+
   '<div class="chain" aria-label="当前牌序">'+preview+'</div>'+
-  '<div class="tag-row"><span>'+ (r.side==='A'?'此端':'彼端')+' · '+(r.kind==='study'?'意象试读':'短谕')+'</span>'+
+  '<div class="tag-row"><span>'+ (r.side==='A'?'此端':'彼端')+' · '+(brief?'短谕':'原文')+'</span>'+
   '<div>'+ifScene+button('details','意象来历'+icon('right',15),'linkbtn')+'</div></div>'+
-  '<div class="oracle-text" aria-live="polite">'+esc(r.text)+'</div>'+
+  '<div class="oracle-text" aria-live="polite">'+(brief?esc(r.short):r.text.split('\n\n').map(t=>'<p>'+esc(t)+'</p>').join(''))+'</div>'+
+  '<div class="text-tools">'+button('length',brief?'阅读原文':'只看短谕','linkbtn')+button('currentBook','本卷 81 谕'+icon('right',15),'linkbtn')+'</div>'+
   '<div class="result-controls">'+button('flip',icon('swap',19)+'从另一端读','major')+button('edit',icon('tune',18)+'换位试读','basic')+'</div>'+
   '<div class="result-low">'+(moved?button('original',icon('again',15)+'回到原牌阵','linkbtn'):button('allSix','查看六种顺序'+icon('right',15),'linkbtn'))+
   button('drawAgain',icon('hand',17)+'再抽三张','linkbtn')+'</div>'+
@@ -128,7 +131,7 @@ function showDetails(){
   return '<div class="trace"><span class="stamp">'+glyph(c.no)+'</span><div><small>'+roleNames[i]+'　·　'+which(c.no,c.state)+'</small><h3>'+mother.source_title+'</h3><p>'+mother.signs.join('、')+'。'+mother.state_action[c.state]+'。</p></div></div>';
  }).join('');
  if(r.kind==='citadel')txt+='<p class="quiet">图记以王冠、墙和钟表示三张母牌，朱色标明中牌。牌序里的状态始终跟着牌走。</p>';
- if(r.kind==='study')txt+='<p class="quiet">这组三张尚无手写篇章。题名、故事与回问按三张母牌的物象、位置和状态在本机组合，标为意象试读。</p>';
+ if(r.kind==='generated')txt+='<p class="quiet">这篇原文由三张母牌的意象与独白合成。中牌改变前一张牌带来的事物，尾牌承接它留下的余响。两端共用一幅图记。</p>';
  if(r.id===BOOK.scene_study.oracle_id) txt+='<p class="aside">原牌留下的是底线与见证者，倒下的是再也护不住人的旧秩序。</p>';
  openSheet('意象来历',txt+button('allSix','比较六种顺序'+icon('right',16),'basic wide')+adjacent(active),esc(r.title));
 }
@@ -183,25 +186,6 @@ function journal(focus=true){
  (records.length?'<div class="journal-list">'+records.map(listButton).join('')+'</div>'+button('clean','清空'+(shelf==='history'?'抽牌记录':'收藏'),'linkbtn clear'):empty(shelf==='history'?'还没有抽牌记录':'还没有收藏'))+'</section>';focusTop(focus);
 }
 function empty(message){return '<div class="empty">'+icon('book',33)+'<p>'+message+'</p>'+button('home','去抽牌'+icon('arrow',17),'basic')+'</div>';}
-function renderItems(){
- const query=searchTerm.trim().toLowerCase();
- const result=BOOK.oracles.filter(c=>(midFilter==='all'||String(c.middle)===midFilter)&&
-    (!query||(/^\d+$/.test(query)?(query.length===1?pad(c.number).includes(query):pad(c.number)===query):[c.title,c.question,...c.readings.map(x=>x.text)].some(s=>s.includes(query)))));
- $('#nItems').textContent='找到 '+result.length+' 张';
- $('#cards').innerHTML=result.map(c=>{
-  const a=c.readings[0].order;
-  return tap('openCard','<div class="thumb">'+resultSeal(a,SEALS)+'</div><small>第 '+pad(c.number)+' 谕</small><h3>'+c.title+'</h3><span>'+a.map(x=>cardName(x.no)+stateShort[x.state]).join(' · ')+'</span>',c.number,'folio');
- }).join('')||'<p class="notfound">没有符合条件的神谕。'+button('clearSearch','重置筛选','linkbtn')+'</p>';
-}
-let catalogY=0;
-function catalog(resume=false){
- route='catalog';topNav('catalog');updateHash();document.title='八十一谕 · 圣城志';
- app.innerHTML='<section class="listing">'+headerLine('圣城卷　/　81 张 · 162 读')+'<h1>神谕牌谱</h1><div class="filterbar">'+
- tabGroup([['all','全部'],['4','皇帝'],['16','高塔'],['20','审判']],'filter',midFilter,'按中牌选择')+
- '<label class="search">'+icon('search',19)+'<input type="search" aria-label="搜索牌谱" maxlength="80" placeholder="搜索牌名、编号或短谕" value="'+esc(searchTerm)+'"></label></div>'+
- '<div class="meta"><span id="nItems" aria-live="polite"></span><span>按中牌筛选</span></div><div id="cards"></div></section>';
- renderItems();focusTop(!resume);if(resume)window.scrollTo(0,catalogY);
-}
 function help(){
  openSheet('三张牌，怎样读？',
  '<h3>起因、转折、余响</h3><p>第一张带来愿望或困境。第二张改变事情的走向。第三张让变化留下痕迹。你可以默念一个问题，也可以直接抽牌。</p>'+
@@ -210,10 +194,10 @@ function help(){
  '<p>正、逆、转说的是牌的状态。显与隐看事情能否被看见，阻与流看影响能否传递。这两组观察只用来解读。</p>'+
  '<p>如「皇帝正 → 高塔逆 → 审判正」和「审判正 → 高塔逆 → 皇帝正」都叫《不落的毁灭圣城》。在牌页点「从另一端读」，听听故事怎样变化。</p>'+
  button('sample','试读第十谕'+icon('right',17),'basic wide')+
- '<h3>两个抽牌范围</h3><p>圣城卷随机排列皇帝、高塔、审判，并独立抽取各牌状态。81 张神谕都有两篇手写短谕。第十谕另有九景。</p><p>全牌组从 22 张中不放回地抽三张。命中圣城卷或《向雨借火的人》时读原文，其他组合用本地规则合成，标注为意象试读。题名可能重复，牌号与状态决定身份。</p>'+
+ '<h3>两个抽牌范围</h3><p>圣城卷随机排列皇帝、高塔、审判，并独立抽取各牌状态。每一谕都有两篇原文，保留旧版短谕。第十谕另有九景。</p><p>全牌组从 22 张中不放回地抽三张。共 1,540 卷，124,740 谕、249,480 篇原文。「圣城卷」和「卷外篇」收录底本的短谕与续写。「拾遗篇」为本版单独创作。「三牌合成」按固定规则生成，会复用语句。在牌谱中可以切换牌组、搜索原文或导出本卷。</p>'+
  button('lexicon','查看 22 张母牌的三态'+icon('right',17),'basic wide')+
- '<h3>关于记录</h3><p>提问只在本次阅读中显示。抽牌记录和收藏保存在当前浏览器，可在记录页分别清空。复制短谕不带提问。打开分享地址可恢复牌阵，地址里只有牌序和状态。</p>'+
- '<p class="quiet">三牌生谕用于想象与自我观察。v0.2.0　·　mio</p>','圣城志　/　读法');
+ '<h3>关于记录</h3><p>提问只在本次阅读中显示。抽牌记录和收藏保存在当前浏览器，可在记录页分别清空。复制内容不带提问。打开分享地址可恢复牌阵，地址里只有牌序和状态。</p>'+
+ '<p class="quiet">三牌生谕用于想象与自我观察。v0.21.0　·　mio</p>','圣城志　/　读法');
 }
 function lexicon(){
  openSheet('大阿卡那意象表',BOOK.arcana.map(c=>'<details class="lex"><summary><span>'+pad(c.no)+'　'+c.name+'</span><small>'+c.signs.join(' · ')+'</small></summary>'+
@@ -222,10 +206,10 @@ function lexicon(){
 }
 async function copyReading(){
  const r=read(active);
- const text='《'+r.title+'》 · '+(r.side==='A'?'此端':'彼端')+'\n'+active.map(c=>cardName(c.no)+stateShort[c.state]).join(' → ')+'\n\n'+r.text+'\n\n'+r.question+'\n\n圣城志 · '+describeKind(r);
- try {await navigator.clipboard.writeText(text);notice('短谕已复制，不含你的问题。');}
+ const text='《'+r.title+'》 · '+(r.side==='A'?'此端':'彼端')+'\n'+active.map(c=>cardName(c.no)+stateShort[c.state]).join(' → ')+'\n\n'+(brief?r.short:r.text)+'\n\n'+r.question+'\n\n圣城志 · '+describeKind(r);
+ try {await navigator.clipboard.writeText(text);notice('正文已复制，不含你的问题。');}
  catch {
-  openSheet('复制短谕','<textarea readonly id="copybox" rows="8">'+esc(text)+'</textarea><p class="quiet">浏览器未允许自动复制。选中文字后即可复制。</p>');$('#copybox').select();
+  openSheet('复制正文','<textarea readonly id="copybox" rows="8">'+esc(text)+'</textarea><p class="quiet">浏览器未允许自动复制。选中文字后即可复制。</p>');$('#copybox').select();
  }
 }
 function showQuestion(){
@@ -233,6 +217,9 @@ function showQuestion(){
  $('#ask-input').focus();
 }
 const actions={
+ ...volumeActions,
+ sea:()=>enter(decode('18U-15R-06U')),
+ length:()=>{brief=!brief;showReading(active,false,'length');$('.tag-row').scrollIntoView({block:'nearest'})},
  home:()=>{questReset();renderHome()}, catalog:()=>catalog(),journal:()=>journal(),help,lexicon,close:closeSheet,
  draw:takeDraw, question:showQuestion,copy:copyReading,details:showDetails,scenes:showScenes,allSix:showSix,
  mode:key=>{mode=key;renderHome(false);app.querySelector('[data-act=mode][aria-pressed=true]').focus({preventScroll:true})},
@@ -251,7 +238,6 @@ const actions={
  },
  filter:key=>{midFilter=key;document.querySelectorAll('[data-act=filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===key));renderItems()},
  clearSearch:()=>{midFilter='all';searchTerm='';catalog()},
- openCard:key=>{catalogY=window.scrollY;enter(BOOK.oracles[Number(key)-1].readings[0].order,'catalog')},
  openJournal:key=>enter(decode(key),'journal'),
  shelf:key=>{shelf=key;journal(false);app.querySelector('[data-act=shelf][aria-pressed=true]').focus({preventScroll:true})},
  clean:()=>{const h=shelf==='history';openSheet('清空'+(h?'抽牌记录':'收藏')+'？','<p>当前浏览器的 '+stored[shelf].length+' 条'+(h?'记录':'收藏')+'将被删除，'+(h?'收藏':'抽牌记录')+'会保留。删除后无法撤回。</p><div class="result-controls">'+button('close','取消','basic')+button('confirmClean','确认清空','major')+'</div>')},
@@ -265,7 +251,7 @@ document.addEventListener('click',ev=>{
  if(route==='drawing'){if(!['home','catalog','journal'].includes(b.dataset.act))return;++animId;app.removeAttribute('aria-busy');}
  actions[b.dataset.act](b.dataset.key);
 });
-document.addEventListener('input',e=>{if(e.target.matches('.search input')){searchTerm=e.target.value;renderItems()}});
+document.addEventListener('input',e=>{if(e.target.id==='inBook'){searchTerm=e.target.value;renderItems()}else if(e.target.id==='volumeSearch')filterGroups(e.target.value)});
 sheet.addEventListener('change',e=>{
  if(!e.target.matches('select[data-slot]'))return;
  const i=Number(e.target.dataset.slot),n=Number(e.target.value);
@@ -275,6 +261,7 @@ sheet.addEventListener('change',e=>{
  showSetup();$('#pick'+i).focus({preventScroll:true});
 });
 sheet.addEventListener('submit',e=>{
+ if(e.target.id==='searchAll'){e.preventDefault();scanAll($('#fullQuery').value.trim().toLowerCase());return;}
  if(e.target.id!=='question-form')return;
  e.preventDefault();draft=$('#ask-input').value.trim().slice(0,180);
  closeSheet();renderHome(false);$('.ask').focus({preventScroll:true});
@@ -282,7 +269,9 @@ sheet.addEventListener('submit',e=>{
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
 sheet.addEventListener('close',()=>{if(!sheet.open){sheetInner.replaceChildren();pending=null;}});
 function launch(){
- const hand=decode(location.hash.slice(1));
+ const value=location.hash.slice(1);
+ if(value.startsWith('book-')&&volumeIndex.has(value.slice(5))){changeVolume(volumeIndex.get(value.slice(5)));return;}
+ const hand=decode(value);
  if(hand)enter(hand);else renderHome(false);
 }
 $('#sign').innerHTML=logo();

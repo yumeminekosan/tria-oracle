@@ -36,6 +36,44 @@ def trial(page, width, height):
     page.evaluate('localStorage.setItem("unrelated-app", "intact")')
     assert page.locator('.spread .tarot').count()==3,(page.locator('.spread .tarot').count(),errors[:3])
     fits()
+    assert sel('mode','all').get_attribute('aria-pressed')=='true'
+    click('sea')
+    assert current()=='18U-15R-06U' and '不肯退潮的锁链' in page.title()
+    assert '我不要自由，请让我留在这里。' in page.locator('.oracle-text').inner_text()
+    fits()
+    click('length')
+    assert '这一回，是我伸手留住你。' in page.locator('.oracle-text').inner_text()
+    click('length')
+    click('flip')
+    assert '海这么大' in page.locator('.oracle-text').inner_text()
+    click('currentBook')
+    assert current()=='book-06-15-18'
+    click('groups')
+    page.locator('#volumeSearch').fill('星星 月亮 太阳')
+    assert sel('group').filter(has_text='星星 · 月亮 · 太阳').count()==1
+    sel('group').filter(has_text='星星 · 月亮 · 太阳').click()
+    assert current()=='book-17-18-19'
+    page.reload()
+    assert page.locator('.folio').count()==81
+    fits()
+    with page.expect_download() as dl:
+        click('saveBook')
+    assert '日出前的两座灯塔' in Path(dl.value.path()).read_text('utf-8-sig')
+    click('nextBook')
+    click('prevBook')
+    assert current()=='book-17-18-19'
+    if width==393:
+        click('fullText')
+        page.locator('#fullQuery').fill('如果自由意味着失去你')
+        page.locator('#searchAll button').click()
+        sel('hit','18U-15R-06U').wait_for(state='visible',timeout=40000)
+        click('hit','18U-15R-06U')
+        assert current()=='18U-15R-06U'
+        click('back')
+    click('groups')
+    sel('group').filter(has_text='圣城卷').click()
+    assert current()=='book-04-16-20'
+    click('home')
     click('sample')
     assert '不落的毁灭圣城' in page.title() and current()==sample
     fits()
@@ -46,7 +84,7 @@ def trial(page, width, height):
     click('flip')
     assert current()=='20U-16R-04U' and '不落的毁灭圣城' in page.title()
     assert page.locator('.diagram').inner_html()==diagram
-    assert page.locator('.oracle-text').inner_text()==book['oracles'][9]['readings'][1]['text']
+    assert book['oracles'][9]['readings'][1]['text'] in page.locator('.oracle-text').inner_text()
     click('original')
     click('allSix')
     assert sel('turn').count()==6
@@ -98,7 +136,7 @@ def trial(page, width, height):
     click('setState','2X')
     click('confirmHand')
     assert current()=='09U-10X-17X'
-    assert '意象试读' in page.locator('.eyebrow').inner_text()
+    assert '三牌合成' in page.locator('.eyebrow').inner_text()
     fits()
     click('back')
     click('question')
@@ -145,6 +183,7 @@ def trial(page, width, height):
     assert not persisted()['saved']
     assert page.evaluate('localStorage.getItem("unrelated-app")')=='intact'
     click('home')
+    click('mode','citadel')
     page.evaluate("""() => {Math.random=()=>0;}""")
     page.locator('.action-row .draw').click()
     page.locator('.reader').wait_for()

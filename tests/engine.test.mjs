@@ -1,14 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {STATES,CORE,decode,code,checkHand,idOf,direction,reverse,putMiddle,setState,draw,makeReader} from '../src/engine.js';
 import {resultSeal} from '../src/art.js';
 
-const load=name=>readFileSync(new URL('../data/'+name,import.meta.url),'utf8');
-const book=JSON.parse(load('citadel-v0.1.json')), seals=JSON.parse(load('seal.json'));
-const rows=load('voices.txt').trim().split(/\r?\n/).filter(line=>line&&!line.startsWith('#')).map(s=>s.split('|'));
-const voices=Array.from({length:22},(_,i)=>rows.slice(3*i,3*i+3));
-const read=makeReader(book,voices);
+import {dataset} from '../scripts/load.mjs';
+import {VOLUMES,volume,printVolume,volumeOf,volumeIndex} from '../src/engine.js';
+const {BOOK:book,SEALS:seals,VOICES:voices,STORIES:stories}=dataset;
+const read=makeReader(book,voices,stories);
 
 test('第 01、10、19 谕与卷外篇可由原牌序恢复',()=>{
   for(const [state,no,title] of [['U',1,'折断的叹息之壁'],['R',10,'不落的毁灭圣城'],['X',19,'清风徐来的残垣']]){
@@ -21,8 +19,8 @@ test('第 01、10、19 谕与卷外篇可由原牌序恢复',()=>{
   }
   const outside=decode('09U-12X-17U');
   assert.equal(read(outside).title,'向雨借火的人');
-  assert.equal(read(outside).text,book.outside_example.text);
-  assert.equal(read(reverse(outside)).text,book.outside_example.reverse_text);
+  assert.equal(read(outside).short,book.outside_example.text);
+  assert.equal(read(reverse(outside)).short,book.outside_example.reverse_text);
   assert.equal(book.scene_study.views.flatMap(v=>Object.values(v.moments)).length,9);
 });
 test('圣城卷有 81 个不同牌名、81 幅图记、162 段原文与 648 条相邻关系',()=>{
@@ -36,7 +34,7 @@ test('圣城卷有 81 个不同牌名、81 幅图记、162 段原文与 648 条�
     for(const line of page.readings){
       const h=line.order, out=read(h);
       assert.equal(out.id,page.id);assert.equal(out.kind,'citadel');assert.equal(out.side,line.direction);
-      assert.equal(out.text,line.text);assert.equal(out.question,page.question);assert.equal(out.title,page.title);
+      assert.equal(out.short,line.text);assert.ok(out.text.includes(out.short));assert.equal(out.question,page.question);assert.equal(out.title,page.title);
       assert.equal(h[1].no,page.middle);
       lines.add(out.text);
     }
@@ -56,11 +54,10 @@ test('圣城卷有 81 个不同牌名、81 幅图记、162 段原文与 648 条�
   assert.equal(diagrams.size,81);assert.equal(names.size,81);assert.equal(lines.size,162);
 });
 test('22 张母牌的 249480 种牌序与状态均成对，逐组恰有 81 个身份',()=>{
-  assert.equal(rows.length,66);
-  assert.ok(rows.every(t=>t.length===6&&t.every(Boolean)));
+  assert.equal(voices.flat().length,66);
   assert.deepEqual(book.arcana.map(c=>c.no),Array.from({length:22},(_,i)=>i));
   let groups=0,pairs=0;
-  const count={study:0,extra:0,citadel:0};
+  const count={generated:0,vignette:0,extra:0,citadel:0};
   for(let a=0;a<20;a++)for(let b=a+1;b<21;b++)for(let c=b+1;c<22;c++){
     const group=new Set();
     for(const x of STATES)for(const y of STATES)for(const z of STATES){
@@ -72,6 +69,7 @@ test('22 张母牌的 249480 种牌序与状态均成对，逐组恰有 81 个�
         assert.equal(f.side,'A');assert.equal(r.side,'B');
         assert.equal(f.id,r.id);assert.equal(f.question,r.question);assert.equal(f.title,r.title);
         assert.notEqual(f.text,r.text);
+        assert.ok(f.text.length>=100&&r.text.length>=100&&f.text.includes('\n\n')&&r.text.includes('\n\n'));
         assert.equal(f.kind,r.kind);count[f.kind]+=2;
         assert.ok(f.text&&r.text&&f.question&&f.title);
         assert.doesNotMatch(f.text+r.text+f.title,/undefined|◇|\[object Object\]/);
@@ -85,7 +83,7 @@ test('22 张母牌的 249480 种牌序与状态均成对，逐组恰有 81 个�
     assert.equal(group.size,81);groups++;
   }
   assert.equal(groups,1540);assert.equal(pairs,124740);
-  assert.deepEqual(count,{citadel:162,extra:2,study:249316});
+  assert.deepEqual(count,{citadel:162,extra:2,generated:249302,vignette:14});
 });
 test('换位保留状态，操作不污染原牌阵',()=>{
   const h=decode('03R-21U-10X');
@@ -116,4 +114,40 @@ test('抽牌不放回，两套抽牌范围独立',()=>{
     const h=draw();assert.ok(checkHand(h));assert.ok(h.every(c=>CORE.includes(c.no)));
     assert.ok(checkHand(draw('all')));
   }
+});
+
+test('四行原句与双向叙事分别保留，切换中牌得到其他神谕',()=>{
+ const h=decode('18U-15R-06U'),o=read(h),opposite=read(reverse(h));
+ assert.equal(o.title,'不肯退潮的锁链');
+ assert.equal(o.title,opposite.title);
+ assert.equal(o.side,'B');
+ assert.ok(o.text.includes('我深陷其中，却又喜欢这片大海，\n这些锁链是温暖的，它们是我的组成部分。\n如果自由意味着失去你，\n我不要自由，请让我留在这里。'));
+ assert.ok(opposite.text.includes('海这么大，我会游向哪里'));
+ assert.notEqual(o.title,read(putMiddle(h,6)).title);
+ assert.equal(reactivate(h).text,o.text);
+ function reactivate(h){
+    const g=VOLUMES[volumeIndex.get(volumeOf(h))],v=volume(g,read);
+    assert.ok(printVolume(v,book).includes(o.text));
+    return v.oracles[o.number-1].readings[1];
+ }
+});
+test('所有卷的导出、牌谱和牌序复现一致，题名与长篇无全文重复',()=>{
+ const names=new Set(),texts=new Set();
+ for(const ns of VOLUMES){
+   const v=volume(ns,read);
+   assert.equal(v.oracles.length,81);
+   for(const [i,o] of v.oracles.entries()){
+     assert.equal(o.number,i+1);
+     names.add(o.title);
+     for(const r of o.readings){
+       assert.equal(volumeOf(r.order),v.group);
+       const restored=read(decode(code(r.order)));
+       assert.equal(restored.text,r.text);
+       assert.equal(restored.short,r.short);
+       assert.equal(restored.side,r.direction);
+       texts.add(r.text);
+     }
+   }
+ }
+ assert.equal(names.size,124740);assert.equal(texts.size,249480);
 });

@@ -1,0 +1,8853 @@
+{
+  "format": "sanpai-oracle/0.1",
+  "language": "zh-Hans",
+  "title": "三牌生谕 · 圣城志",
+  "scope": {
+    "core_trio": [
+      4,
+      16,
+      20
+    ],
+    "oracle_count": 81,
+    "reading_count": 162,
+    "note": "一组三张不同的大阿卡那。另含 22 张意象表及一则组外写作示例。没有生成其余牌组。"
+  },
+  "source": {
+    "project": "yumeminekosan/mood-synth",
+    "revision": "dde9e06bb9b4c7bc35c579be0ea730482ad4e580",
+    "symbols": "https://github.com/yumeminekosan/mood-synth/blob/dde9e06bb9b4c7bc35c579be0ea730482ad4e580/index.html#L1895-L1931",
+    "selection": "https://github.com/yumeminekosan/mood-synth/blob/dde9e06bb9b4c7bc35c579be0ea730482ad4e580/index.html#L2059-L2069",
+    "note": "沿用原项目塔罗分组前 22 个标题和 citadel-01 的意象与问题。三态、牌序映射和两向短谕均为本次提案。"
+  },
+  "rules": {
+    "states": {
+      "U": "正位，原作用直接发生",
+      "R": "逆位，原作用内折、被阻或反过来束缚，逐牌确定",
+      "X": "转化位，原用途让出位置，具体事物获得另一种用途"
+    },
+    "slots": [
+      "起因或目标",
+      "使前一意象发生改变的动作",
+      "后果或内在余响"
+    ],
+    "card_id": "稳定键。按 00 到 21 的牌号升序写两位数字与各自状态，以 . 连接，再附 /m 与中牌两位数字。编号不参与查找。",
+    "readings": "两端小号在前为 A，大号在前为 B，均按 order 顺序讲述。状态跟牌走。A、B 表示读序，和正位、逆位无关。",
+    "scene": "显或隐描述事件是否可见，阻或流描述作用能否传递。只作解读，不参与编号。",
+    "related": "同组内，改一张状态或只换中牌即可查到另一张。每张有 6 个单状态邻居和 2 个换中牌邻居。",
+    "visual_rule": "首牌给取景对象，中牌实际改变其形状或用途，尾牌留下可追索的痕迹。名称可以省略物件，叙事需保留三张牌各自的作用。"
+  },
+  "arcana": [
+    {
+      "no": 0,
+      "name": "愚者",
+      "source_id": "tarot-01",
+      "source_title": "门槛上的愚者",
+      "signs": [
+        "门槛",
+        "鞋尖"
+      ],
+      "state_action": {
+        "U": "走出第一步",
+        "R": "在门外反复试脚",
+        "X": "把行囊垫成踏脚石"
+      }
+    },
+    {
+      "no": 1,
+      "name": "魔术师",
+      "source_id": "tarot-02",
+      "source_title": "缺席者的魔术桌",
+      "signs": [
+        "桌面",
+        "空位"
+      ],
+      "state_action": {
+        "U": "调动手边器具",
+        "R": "困于自己的戏法",
+        "X": "把道具交给台下的人"
+      }
+    },
+    {
+      "no": 2,
+      "name": "女祭司",
+      "source_id": "tarot-03",
+      "source_title": "倒扣月盘的祭司",
+      "signs": [
+        "月盘",
+        "潮声"
+      ],
+      "state_action": {
+        "U": "守住隐情",
+        "R": "把听见的声音压下",
+        "X": "把遮盖物改作听筒"
+      }
+    },
+    {
+      "no": 3,
+      "name": "皇后",
+      "source_id": "tarot-04",
+      "source_title": "秋桌上的女皇",
+      "signs": [
+        "果实",
+        "秋桌"
+      ],
+      "state_action": {
+        "U": "照料青果",
+        "R": "催熟尚青的果子",
+        "X": "把宴席余籽种回土里"
+      }
+    },
+    {
+      "no": 4,
+      "name": "皇帝",
+      "source_id": "tarot-05",
+      "source_title": "取下王冠的人",
+      "signs": [
+        "王冠",
+        "门令"
+      ],
+      "state_action": {
+        "U": "立约守护",
+        "R": "规则反过来困住人",
+        "X": "把决定权交还众人"
+      }
+    },
+    {
+      "no": 5,
+      "name": "教皇",
+      "source_id": "tarot-06",
+      "source_title": "空椅子的教皇",
+      "signs": [
+        "讲堂",
+        "空椅"
+      ],
+      "state_action": {
+        "U": "传下一段教诲",
+        "R": "只许一人作答",
+        "X": "让空椅成为讲席"
+      }
+    },
+    {
+      "no": 6,
+      "name": "恋人",
+      "source_id": "tarot-07",
+      "source_title": "未签名的恋人",
+      "signs": [
+        "契约",
+        "两杯茶"
+      ],
+      "state_action": {
+        "U": "彼此选择",
+        "R": "代替另一个人落笔",
+        "X": "把誓约改成可再谈的信"
+      }
+    },
+    {
+      "no": 7,
+      "name": "战车",
+      "source_id": "tarot-08",
+      "source_title": "没有辔绳的战车",
+      "signs": [
+        "辔绳",
+        "车轮"
+      ],
+      "state_action": {
+        "U": "驾驭方向、启程",
+        "R": "缰绳绊住车轮",
+        "X": "把战车改成渡人的车"
+      }
+    },
+    {
+      "no": 8,
+      "name": "力量",
+      "source_id": "tarot-09",
+      "source_title": "掌心的狮牙",
+      "signs": [
+        "狮牙",
+        "掌心"
+      ],
+      "state_action": {
+        "U": "温柔地握持",
+        "R": "握得太紧而刺痛",
+        "X": "把利齿磨成开锁的钥匙"
+      }
+    },
+    {
+      "no": 9,
+      "name": "隐士",
+      "source_id": "tarot-10",
+      "source_title": "借火的隐士",
+      "signs": [
+        "灯芯",
+        "借火"
+      ],
+      "state_action": {
+        "U": "独行、照亮近处",
+        "R": "只照见自己的影子",
+        "X": "把独灯分作沿途的星火"
+      }
+    },
+    {
+      "no": 10,
+      "name": "命运之轮",
+      "source_id": "tarot-11",
+      "source_title": "浅水里的命运轮",
+      "signs": [
+        "木轮",
+        "水纹"
+      ],
+      "state_action": {
+        "U": "轮转更新",
+        "R": "在同一凹槽里打转",
+        "X": "让转动为静止的田引水"
+      }
+    },
+    {
+      "no": 11,
+      "name": "正义",
+      "source_id": "tarot-12",
+      "source_title": "半边天平",
+      "signs": [
+        "天平",
+        "影子"
+      ],
+      "state_action": {
+        "U": "称量行为与后果",
+        "R": "拿错了衡量的砝码",
+        "X": "将秤盘改成双方的座位"
+      }
+    },
+    {
+      "no": 12,
+      "name": "倒吊人",
+      "source_id": "tarot-13",
+      "source_title": "将伞挂起的倒吊者",
+      "signs": [
+        "倒伞",
+        "雨水"
+      ],
+      "state_action": {
+        "U": "悬置原来的视角",
+        "R": "只剩下等待",
+        "X": "把挡雨的伞翻成接雨器"
+      }
+    },
+    {
+      "no": 13,
+      "name": "死神",
+      "source_id": "tarot-14",
+      "source_title": "送别旧季的人",
+      "signs": [
+        "围巾",
+        "旧票"
+      ],
+      "state_action": {
+        "U": "为旧季送行",
+        "R": "用过期票等车",
+        "X": "把旧票折成新路的书签"
+      }
+    },
+    {
+      "no": 14,
+      "name": "节制",
+      "source_id": "tarot-15",
+      "source_title": "在瓷缸里调水",
+      "signs": [
+        "瓷缸",
+        "双勺"
+      ],
+      "state_action": {
+        "U": "调和两股水",
+        "R": "调到失去原味",
+        "X": "将混合的水分给两岸"
+      }
+    },
+    {
+      "no": 15,
+      "name": "恶魔",
+      "source_id": "tarot-16",
+      "source_title": "开锁的影魔",
+      "signs": [
+        "锁孔",
+        "影子"
+      ],
+      "state_action": {
+        "U": "显露依附的锁链",
+        "R": "开锁仍不出门",
+        "X": "将锁链熔成一串门铃"
+      }
+    },
+    {
+      "no": 16,
+      "name": "高塔",
+      "source_id": "tarot-17",
+      "source_title": "高塔的最后一砖",
+      "signs": [
+        "砖墙",
+        "封窗"
+      ],
+      "state_action": {
+        "U": "外墙崩裂",
+        "R": "外整内裂",
+        "X": "让失效的旧物另有用途"
+      }
+    },
+    {
+      "no": 17,
+      "name": "星星",
+      "source_id": "tarot-18",
+      "source_title": "井底星盘",
+      "signs": [
+        "井水",
+        "星光"
+      ],
+      "state_action": {
+        "U": "取回微光",
+        "R": "只见倒影忘深浅",
+        "X": "把井口改成辨路的星盘"
+      }
+    },
+    {
+      "no": 18,
+      "name": "月亮",
+      "source_id": "tarot-19",
+      "source_title": "影月下的双犬",
+      "signs": [
+        "双犬",
+        "月影"
+      ],
+      "state_action": {
+        "U": "容纳两种感受",
+        "R": "把回声听成追赶声",
+        "X": "用错拍的犬吠标出归途"
+      }
+    },
+    {
+      "no": 19,
+      "name": "太阳",
+      "source_id": "tarot-20",
+      "source_title": "未坐满的日晷",
+      "signs": [
+        "日晷",
+        "半张椅"
+      ],
+      "state_action": {
+        "U": "照亮细节",
+        "R": "强光抹去了细节",
+        "X": "用日晷的阴影给人乘凉"
+      }
+    },
+    {
+      "no": 20,
+      "name": "审判",
+      "source_id": "tarot-21",
+      "source_title": "钟响以前的判词",
+      "signs": [
+        "钟声",
+        "判词"
+      ],
+      "state_action": {
+        "U": "点名与召回",
+        "R": "漏名、静默或迟应",
+        "X": "把发言权留给证人"
+      }
+    },
+    {
+      "no": 21,
+      "name": "世界",
+      "source_id": "tarot-22",
+      "source_title": "世界的背面",
+      "signs": [
+        "地图",
+        "背页"
+      ],
+      "state_action": {
+        "U": "合拢一段旅程",
+        "R": "抹掉缺口求圆满",
+        "X": "把地图背面留给下一程"
+      }
+    }
+  ],
+  "oracles": [
+    {
+      "number": 1,
+      "id": "04U.16U.20U/m16",
+      "title": "折断的叹息之壁",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "王令只准隔着墙上的小孔报姓名。高墙折断，暮钟第一次传到两边。守门人和归人同时松了口气。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "钟后那声叹息有一半来自墙内。高墙折断，两人才看见彼此。新城令给门的两边都安了把手。"
+        }
+      ],
+      "question": "你以为是谁不肯开门？对方又在等谁？",
+      "title_origin": "user",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20U/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16U.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16U.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16U.20U/m04"
+          },
+          {
+            "no": 20,
+            "target": "04U.16U.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "id": "04U.16U.20R/m16",
+      "title": "无人应答的豁口",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "城令要给晚归的人留一条路。塔倒了，豁口正对故乡。守夜人把归钟敲到天明，路上没有脚步。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "城外迟迟无人应钟。直到高墙倒下，才露出被截断的旧路。国王命人先去修桥。"
+        }
+      ],
+      "question": "一条路要通到哪里，邀请才算送达？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20R/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16U.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16U.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16U.20R/m04"
+          },
+          {
+            "no": 20,
+            "target": "04U.16U.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "id": "04U.16U.20X/m16",
+      "title": "石灰下的证词",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "国王把战功刷满城楼。石灰随塔壁一同剥落，露出砌墙人用指甲写下的工钱。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "工匠把证词念到第三页，城楼那道接缝应声裂开。国王下令保留每一块有指印的砖。"
+        }
+      ],
+      "question": "一件已经定论的事，还有谁的版本没被读过？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20X/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20X/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16U.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16U.20R/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16U.20X/m04"
+          },
+          {
+            "no": 20,
+            "target": "04U.16U.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "id": "04R.16U.20U/m16",
+      "title": "归来的囚门",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "守门人依令把自己也锁在城里。塔身坍塌，锁链拖着半扇门倒在桥上。归钟喊出了他的名字。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "钟声召回了守门人。塔倒后，只剩一扇孤零零的门。他照旧在门前等自己的通行证。"
+        }
+      ],
+      "question": "出口已经出现时，你还在等谁点头？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20U/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16U.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16U.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16U.20U/m04"
+          },
+          {
+            "no": 20,
+            "target": "04R.16U.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "id": "04R.16U.20R/m16",
+      "title": "空城的第二道闩",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "城令规定，最后一个离开的人必须从里面落闩。城楼塌了，点名官在碎石间喊了三遍，仍少一人。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "没人应钟。撞开城楼的人发现，最后一个守卫正困在两道闩之间，手里攥着照章办事的回执。"
+        }
+      ],
+      "question": "哪两条各自合理的要求，一起困住了你？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20R/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16U.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16U.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16U.20R/m04"
+          },
+          {
+            "no": 20,
+            "target": "04R.16U.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "id": "04R.16U.20X/m16",
+      "title": "倒塌的万岁台",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "所有人都奉命高呼万岁。看台被喊声震塌，有人从木板底下说，我想先回家。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "台下的人依次讲完自己的遭遇，万岁台散了架。书记官把每句话都记成了欢呼。"
+        }
+      ],
+      "question": "你的话到了谁的笔下，就变了意思？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20X/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20X/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16U.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16U.20R/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16U.20X/m04"
+          },
+          {
+            "no": 20,
+            "target": "04R.16U.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 7,
+      "id": "04X.16U.20U/m16",
+      "title": "百家灯下的断桥",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "国王把桥钥分给两岸的人家。塔桥从中折断。晚钟点名，两边便隔着河举灯相认。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "归钟唤来两岸的人。塔桥在他们面前断开，国王把修桥的图纸摊在每一户的灯下。"
+        }
+      ],
+      "question": "共同的路断了，谁有权决定下一处落脚点？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20U/m16"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16U.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16U.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16U.20U/m04"
+          },
+          {
+            "no": 20,
+            "target": "04X.16U.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 8,
+      "id": "04X.16U.20R/m16",
+      "title": "失去收件人的王印",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "议席归还街坊那天，旧楼塌了。许多枚小印滚进人群，独有一枚，无论怎么叫都没人来领。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "有一个名字始终无人应答。城楼倒下后，人们找到了那枚印，决定把空席仍留给它的主人。"
+        }
+      ],
+      "question": "有人暂时缺席时，你愿意替对方保留什么？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20R/m16"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16U.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16U.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16U.20R/m04"
+          },
+          {
+            "no": 20,
+            "target": "04X.16U.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 9,
+      "id": "04X.16U.20X/m16",
+      "title": "碎砖上的诸王纪",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "王印被分作许多份。高塔崩落，街坊在砖的背面各写了一段城史，没有两块记得同一个早晨。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "每家都念出自己记得的早晨。纪功碑从中裂开，街坊分了碎石，各自刻下回家的路。"
+        }
+      ],
+      "question": "几个人记得的事不一样，怎样才能让它们并排留下？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20X/m16"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20X/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16U.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16U.20R/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16U.20X/m04"
+          },
+          {
+            "no": 20,
+            "target": "04X.16U.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 10,
+      "id": "04U.16R.20U/m16",
+      "title": "不落的毁灭圣城",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "王命有两行。「护住城里所有的人。」「日落以后，不许开门。」雷从墙心穿过。城砖一块没掉，第二行字落了一地。暮钟点名，最后一声「到」从城外传来。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "暮钟点名，城外有人答「到」。那一声震碎了墙心的宵禁令。城仍立着。守门人把关门的时辰改成了「等最后一个人回来」。"
+        }
+      ],
+      "question": "那条规矩原本要保护的人，如今站在门的哪一边？",
+      "title_origin": "mood-synth/citadel-01 + user",
+      "source_card": {
+        "id": "citadel-01",
+        "title": "不落的毁灭圣城",
+        "image": "不落：仍站着的是底线与见证者。毁灭：倒下的是一套再也护不住人的旧秩序。",
+        "question": "这座城里，你想修的是门、桥，还是一间可以关灯的屋？"
+      },
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20U/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16R.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16R.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16R.20U/m04"
+          },
+          {
+            "no": 20,
+            "target": "04U.16R.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 11,
+      "id": "04U.16R.20R/m16",
+      "title": "未响的平安钟",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "王令说城若完好，天亮就敲钟。天亮时雉堞一角未缺，钟楼里面的梯子却全断了。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "清晨没有钟声。守卫摸到墙里的断梯，才把「看见城头」从平安的凭据里划掉。"
+        }
+      ],
+      "question": "你用来确认一切如常的信号，靠什么维持？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20R/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16R.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16R.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16R.20R/m04"
+          },
+          {
+            "no": 20,
+            "target": "04U.16R.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 12,
+      "id": "04U.16R.20X/m16",
+      "title": "空心的纪功柱",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "王把胜仗刻在石柱外。柱心被雷掏空，贴近去听，运粮人正一个个讲述那个冬天。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "运粮人把那个冬天说了一遍。石柱外面的金漆毫发无损，里面碎成了沙。国王下令给它开一扇听窗。"
+        }
+      ],
+      "question": "一件被称作胜利的事，谁知道它里面的声音？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20X/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20X/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16R.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16R.20R/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16R.20X/m04"
+          },
+          {
+            "no": 20,
+            "target": "04U.16R.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 13,
+      "id": "04R.16R.20U/m16",
+      "title": "永不下值的哨塔",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "卫兵须等换班令才准走。塔内的楼梯早已坍空，外头还看得见他的灯。归钟终于点到了当班的人。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "晚钟叫他回家。梯级已在完好的塔身里断尽，城规又不许他在值班时离开窗口求救。"
+        }
+      ],
+      "question": "一份责任需要什么交接，你才真的走得开？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20U/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16R.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16R.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16R.20U/m04"
+          },
+          {
+            "no": 20,
+            "target": "04R.16R.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 14,
+      "id": "04R.16R.20R/m16",
+      "title": "完好无缺的禁声令",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "城法只准安然无恙的人上楼报险。墙里碎石落了一夜，清晨外墙依旧洁白，求援钟也始终安静。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "求援钟没响。巡夜人沿着墙内的碎裂声找到值房，求援簿上印着「请先证明这里安全」。"
+        }
+      ],
+      "question": "开口之前，你是不是被要求先证明自己不需要帮助？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20R/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16R.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16R.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16R.20R/m04"
+          },
+          {
+            "no": 20,
+            "target": "04R.16R.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 15,
+      "id": "04R.16R.20X/m16",
+      "title": "藏在法典里的裂谷",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "王命禁止质疑法典。书脊如新，里面却裂成两半。抄书人把两半互相抵触的那一句都读给了大家。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "抄书人读出两道相反的命令。法典在封皮里裂开。法官仍以损坏法典为由，罚他修书。"
+        }
+      ],
+      "question": "当规则自相矛盾，修补的代价落在了谁身上？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20X/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20X/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16R.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16R.20R/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16R.20X/m04"
+          },
+          {
+            "no": 20,
+            "target": "04R.16R.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 16,
+      "id": "04X.16R.20U/m16",
+      "title": "藏灯的空城墙",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "城钥交给了每条街。看似完好的墙里早已空了。暮钟一响，失散的人循着各家的灯从墙腹里走出来。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "钟声从城墙深处答了回来。石匠摸出一条空廊，守门人把廊门的钥匙分给了住在两端的人。"
+        }
+      ],
+      "question": "谁最清楚一条隐秘的路，也最该有它的钥匙？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20U/m16"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16R.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16R.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16R.20U/m04"
+          },
+          {
+            "no": 20,
+            "target": "04X.16R.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 17,
+      "id": "04X.16R.20R/m16",
+      "title": "没有出席的门牌",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "街坊轮流执印。旧楼外面挂满门牌，里面的房间却已塌尽。唱名的人只听见木片碰墙的声音。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "每户都没来应名。街坊推门，才发现整排房子只剩正面。大家把议事的地方搬回了街上。"
+        }
+      ],
+      "question": "你邀请了所有人，可他们真的有地方坐吗？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20R/m16"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16R.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16R.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16R.20R/m04"
+          },
+          {
+            "no": 20,
+            "target": "04X.16R.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 18,
+      "id": "04X.16R.20X/m16",
+      "title": "墙中低语的议会",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "王座撤去，众人围坐。墙内有一道看不见的裂隙，每个说得很轻的人，都能把证词送到对面。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "有人贴墙讲出自己的遭遇，远端的人也听清了。人们循声摸到暗缝，把主席的位置让给了最轻的声音。"
+        }
+      ],
+      "question": "你会怎样安排房间，让轻声说话的人也能被听见？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20X/m16"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20X/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16R.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16R.20R/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16R.20X/m04"
+          },
+          {
+            "no": 20,
+            "target": "04X.16R.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 19,
+      "id": "04U.16X.20U/m16",
+      "title": "清风徐来的残垣",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "王令要把每个归人的名字刻进城砖。塔倒后，石匠照着名字的读音，在残垣间留出长短不同的风孔。暮钟点名，清风替远行的人答了一声「到」。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "暮钟唤起远行人的名字。风穿过断墙，一块旧砖恰好唱出一个音节。守城人从此奉命留住每一道缝。"
+        }
+      ],
+      "question": "一件再也回不到原样的东西，还能用什么方式回应你？",
+      "title_origin": "user",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20U/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16X.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16X.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16X.20U/m04"
+          },
+          {
+            "no": 20,
+            "target": "04U.16X.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 20,
+      "id": "04U.16X.20R/m16",
+      "title": "只认风声的城门",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "城令准许归人叩门。旧墙被改作风琴，手掌敲上去只落下灰。今天无风，门里没人听见。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "守了三夜也没听见叩门。后来一阵风吹响了整段旧墙，门官才在新规里添上了举灯的暗号。"
+        }
+      ],
+      "question": "你等的那个信号，有没有另一种传法？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20R/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16X.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16X.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16X.20R/m04"
+          },
+          {
+            "no": 20,
+            "target": "04U.16X.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 21,
+      "id": "04U.16X.20X/m16",
+      "title": "记得手温的砖窑",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "国王命人保存城史。塔砖被砌成一座窑，往来的人把亲历的事按进湿泥，烧成可以摸读的字。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "工匠用手势讲述那场火。旧塔改成的窑烧出了第一块手印砖。国王把它定作城史的第一页。"
+        }
+      ],
+      "question": "如果用手来讲，哪一段记忆会最先浮出来？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20X/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20X/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16X.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16X.20R/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16X.20X/m04"
+          },
+          {
+            "no": 20,
+            "target": "04U.16X.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 22,
+      "id": "04R.16X.20U/m16",
+      "title": "过桥还要交出的影子",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "法令要每人留下影子作押。断塔已铺成桥，归钟仍得把一个个留在旧关口的影子叫回来。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "暮钟召人过河，旧塔的石块已经铺到了对岸。收税官却在桥心支起桌子，照收登楼钱，抵押物仍是影子。"
+        }
+      ],
+      "question": "一件事已经换了用途，你还在付哪一笔旧账？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20U/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16X.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16X.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16X.20U/m04"
+          },
+          {
+            "no": 20,
+            "target": "04R.16X.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 23,
+      "id": "04R.16X.20R/m16",
+      "title": "不许停靠的避风港",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "城法禁止船只停留。倒塔砌成了防波堤，夜里海面平静，招船的钟却再也等不到回声。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "引航钟叫不回一条船。水手们绕着旧塔改成的港湾转了一圈，入口还悬着那道禁泊令。"
+        }
+      ],
+      "question": "一个地方口头上欢迎你，实际允许你停留多久？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20R/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16X.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16X.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16X.20R/m04"
+          },
+          {
+            "no": 20,
+            "target": "04R.16X.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 24,
+      "id": "04R.16X.20X/m16",
+      "title": "记录沉默的扩音台",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "法令要求人人作证。塔身被凿成传声筒，有人把嘴贴上去，只说了一句，我想保留沉默。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "证人亲口说要保持沉默。旧塔改成的传声筒把这句话送遍全城，书记官照例替它编了案号。"
+        }
+      ],
+      "question": "拒绝讲述的权利，需不需要先交出理由？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20X/m16"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20X/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16X.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16X.20R/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16X.20X/m04"
+          },
+          {
+            "no": 20,
+            "target": "04R.16X.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 25,
+      "id": "04X.16X.20U/m16",
+      "title": "亮在脚下的灯塔",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "港口的钥匙分给了渔家。倒下的灯塔被切成一级级灯阶，雾中响起归钟，每一级都有人来接。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "雾里传来应钟声。守灯人把折塔的玻璃铺成长阶，随后把点灯的火种分给了岸上每户人家。"
+        }
+      ],
+      "question": "一件太重的事，如果每人只守一级，会怎样？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20U/m16"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20U/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16X.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16X.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16X.20U/m04"
+          },
+          {
+            "no": 20,
+            "target": "04X.16X.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 26,
+      "id": "04X.16X.20R/m16",
+      "title": "候鸟缺席的钟巢",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "钟楼归全城人共有。人们把旧塔顶翻过来做成鸟巢，整整一个春天，谁都没听见第一声啼鸣。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "呼唤迟迟没有回音。有人把旧塔顶翻成一只巢，大家轮流守着，把决定归期的权利留给了鸟。"
+        }
+      ],
+      "question": "为一次可能的归来留位置，需要等到什么时候？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20R/m16"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20R/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20R/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16X.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16X.20X/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16X.20R/m04"
+          },
+          {
+            "no": 20,
+            "target": "04X.16X.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 27,
+      "id": "04X.16X.20X/m16",
+      "title": "百姓亲笔的星图",
+      "middle": 16,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "城印分到了每户手中。断墙改成观星台，人人在自己的印旁刻下一颗亲眼见过的星。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "每个人都讲了一颗自己见过的星。众人用塔砖垒起观星台，把为星命名的权利交还夜行人。"
+        }
+      ],
+      "question": "哪一颗星的名字，你想用自己的话再取一次？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20X/m16"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20X/m16"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20X/m16"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16X.20U/m16"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16X.20R/m16"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16X.20X/m04"
+          },
+          {
+            "no": 20,
+            "target": "04X.16X.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 28,
+      "id": "04U.16U.20U/m04",
+      "title": "瓦砾间的宵灯令",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "塔倒后，街名全埋在碎瓦里。国王定下新令，每户在原址点一盏灯。暮钟过后，走散的一家人在同一盏灯下重逢。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "归钟把人唤回旧街。国王命他们提灯找自己的门。最后一截墙在灯前倒下，露出了整条街的门牌。"
+        }
+      ],
+      "question": "熟悉的标记都不见了，你靠什么认出家？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20U/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16U.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16U.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04U.16U.20U/m16"
+          },
+          {
+            "no": 20,
+            "target": "04U.16U.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 29,
+      "id": "04U.16U.20R/m04",
+      "title": "留给无名者的第七席",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "屋顶坠进了议厅。国王规定，每六张有人坐的椅子旁都留一张空椅。第七个名字始终没被念出。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "唱名人跳过一个名字。国王命人给缺席者留座。为安放第七张椅子，工匠拆掉了议厅最后一堵高墙。"
+        }
+      ],
+      "question": "那张空椅是在等一个人，还是在提醒在场的人？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20R/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16U.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16U.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04U.16U.20R/m16"
+          },
+          {
+            "no": 20,
+            "target": "04U.16U.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 30,
+      "id": "04U.16U.20X/m04",
+      "title": "铺满掌纹的国境",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "界塔倾覆。国王让住在河边的人亲自指认故土。船夫摊开手，说岸线年年都改道，和掌纹一样。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "船夫用掌纹讲清了河的旧路。国王准许河流自己划界。次年涨水，最后一座界塔被河带走。"
+        }
+      ],
+      "question": "一条会移动的边界，应该隔多久重画一次？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20X/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20X/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16U.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16U.20R/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04U.16U.20X/m16"
+          },
+          {
+            "no": 20,
+            "target": "04U.16U.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 31,
+      "id": "04U.16R.20U/m04",
+      "title": "墙腹里的第十三声",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "塔里塌出一间暗室。国王规定点名后多等一声钟。第十三响过后，有人在石头深处报出了名字。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "第十三声钟从旧塔深处传来。国王命全城噤声片刻。寂静里，大家听见完好的砖墙里面还在塌。"
+        }
+      ],
+      "question": "多留一拍，你可能会听见谁？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20U/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16R.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16R.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04U.16R.20U/m16"
+          },
+          {
+            "no": 20,
+            "target": "04U.16R.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 32,
+      "id": "04U.16R.20R/m04",
+      "title": "封存雷声的白塔",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "塔身如新，里面已碎成石粉。国王划出禁入线，等钟匠来验。约定的时辰过了，钟楼没有回答。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "清晨没有警钟。国王下令封塔。封条刚贴稳，如新的白墙就从砖缝里漏出一缕灰。"
+        }
+      ],
+      "question": "在还没弄清里面发生了什么时，可以先划哪条线？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20R/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16R.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16R.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04U.16R.20R/m16"
+          },
+          {
+            "no": 20,
+            "target": "04U.16R.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 33,
+      "id": "04U.16R.20X/m04",
+      "title": "裂缝的旁听席",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "塔壁暗裂，隔壁的声音渗了进来。国王令法官旁听一日。第一次，讲到最后的人仍是原告。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "原告说夜里能听见石头磨牙。国王带着法官在塔下坐了一宿。破晓时，完整的墙里传来一声轻响。"
+        }
+      ],
+      "question": "你愿意陪谁在原地多听一会儿？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20X/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20X/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16R.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16R.20R/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04U.16R.20X/m16"
+          },
+          {
+            "no": 20,
+            "target": "04U.16R.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 34,
+      "id": "04U.16X.20U/m04",
+      "title": "准许靠岸的长阶",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "断塔被凿成入水的阶梯。国王下令，踩到第一阶的人都算抵港。雾里的归钟一个个叫出了水手的名字。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "归钟在雾里呼唤迟到的船。国王把城界移到水边。石匠拆下旧塔，把城门一级级铺进海里。"
+        }
+      ],
+      "question": "要走到哪一步，你才肯承认自己已经到了？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20U/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16X.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16X.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04U.16X.20U/m16"
+          },
+          {
+            "no": 20,
+            "target": "04U.16X.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 35,
+      "id": "04U.16X.20R/m04",
+      "title": "休钟日的面包房",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "钟楼改成面包房，王令每月准它歇一天。这天清晨没有面包香，也没人被第一声钟叫醒。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "城里人等不到晨钟。国王准钟匠休息，钟匠用旧钟楼的炉子烤出了第一炉面包。"
+        }
+      ],
+      "question": "停掉一个熟悉的提醒，身体自己想在什么时候醒来？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20R/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16X.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16X.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04U.16X.20R/m16"
+          },
+          {
+            "no": 20,
+            "target": "04U.16X.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 36,
+      "id": "04U.16X.20X/m04",
+      "title": "以潮汐作证的法庭",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "旧塔改成量潮尺。国王规定，审理海难要等一个潮汐。落潮时，幸存者指给法官看那片露出的礁石。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "水手说夜里的海会长出牙齿。国王下令等到退潮。旧塔改成的标尺下，果然露出一排白礁。"
+        }
+      ],
+      "question": "把观察的时间拉长，哪一句话也许就听懂了？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20X/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20X/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16X.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16X.20R/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04U.16X.20X/m16"
+          },
+          {
+            "no": 20,
+            "target": "04U.16X.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 37,
+      "id": "04R.16U.20U/m04",
+      "title": "向废墟行礼的早晨",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "王宫的正门倒了。人人依令向门原来的位置行礼。晨钟点名，第一声回答来自门另一边的瓦匠。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "晨钟唤人上朝。众人按令低头，谁都没看见宫门是何时倒下的。站直时，面前只剩天光。"
+        }
+      ],
+      "question": "一次习惯性的低头，让你错过了什么？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20U/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16U.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16U.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04R.16U.20U/m16"
+          },
+          {
+            "no": 20,
+            "target": "04R.16U.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 38,
+      "id": "04R.16U.20R/m04",
+      "title": "永远等候的通行处",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "检查站塌了。城令仍要所有人拿到楼上的印章才能离开。楼下排了长队，一整天没有叫号。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "等到天黑也没叫出下一个号。官员宣读「不得擅离队伍」时，最后一根承重柱折了。"
+        }
+      ],
+      "question": "你排的这支队伍，前面还有人办事吗？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20R/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16U.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16U.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04R.16U.20R/m16"
+          },
+          {
+            "no": 20,
+            "target": "04R.16U.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 39,
+      "id": "04R.16U.20X/m04",
+      "title": "替石头认罪的人",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "纪念塔砸毁了小铺。按律，店主要替门前每块落石认错。他头一次在法庭上说出了石头的来处。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "店主说出了塔基偷工的事。官员按律要他搬走作为物证的砖。他抽出第一块，整座塔就塌了。"
+        }
+      ],
+      "question": "你正在替谁承担本该由对方解释的后果？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20X/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20X/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16U.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16U.20R/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04R.16U.20X/m16"
+          },
+          {
+            "no": 20,
+            "target": "04R.16U.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 40,
+      "id": "04R.16R.20U/m04",
+      "title": "向内筑起的边境",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "塔心逐层塌陷，城令却要守卫寸步不退。换班钟从井底传来，一个年轻的声音回答，我还在这里。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "归钟一响，守卫依令把最后一扇门反锁。塔身没有动，他脚下的台阶却一层层落进黑暗。"
+        }
+      ],
+      "question": "你越努力守住外面，里面还剩多少立足之地？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20U/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16R.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16R.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04R.16R.20U/m16"
+          },
+          {
+            "no": 20,
+            "target": "04R.16R.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 41,
+      "id": "04R.16R.20R/m04",
+      "title": "给沉默盖印的官署",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "整座官署只剩外壳。值官按「无人申诉即为太平」盖下朱印。门内的铃绳一直垂到空井底。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "申诉铃整月未响，长官照章签发太平文书。印泥落下时，桌面完好，桌肚里的卷宗却沉了一寸。"
+        }
+      ],
+      "question": "没有人提出异议之前，有谁试过那只铃？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20R/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16R.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16R.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04R.16R.20R/m16"
+          },
+          {
+            "no": 20,
+            "target": "04R.16R.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 42,
+      "id": "04R.16R.20X/m04",
+      "title": "不可更正的错字",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "户籍塔从里面裂开。雨水洇花了名簿，城法又不许涂改。老妇当庭把自己原来的名字念了三遍。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "老妇念出本名。书记官依律仍抄旧字。合上账簿，厚实的书壳里只剩一团碎纸。"
+        }
+      ],
+      "question": "哪一个写错的字，你已经替别人沿用了很多年？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20X/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20X/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16R.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16R.20R/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04R.16R.20X/m16"
+          },
+          {
+            "no": 20,
+            "target": "04R.16R.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 43,
+      "id": "04R.16X.20U/m04",
+      "title": "按军号开花的花园",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "堡垒改作花园。将军仍要花匠听号列队。集合钟响，最先回来的是认得这片土的蜜蜂。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "晨钟召集旧部。将军命他们守住每一寸土地。士兵放下长矛，把倒下的堡垒一垄垄种成了花圃。"
+        }
+      ],
+      "question": "如果可以自己理解那句命令，你想让它长成什么？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20U/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16X.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16X.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04R.16X.20U/m16"
+          },
+          {
+            "no": 20,
+            "target": "04R.16X.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 44,
+      "id": "04R.16X.20R/m04",
+      "title": "必须准点的雨",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "旧钟楼成了接雨器。城里仍罚它误时。正午无云，整条街等不到那一声水响。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "正午的报时声缺了席。法官勒令钟楼偿还一刻钟，工匠索性把钟碗翻过来，改量雨水。"
+        }
+      ],
+      "question": "你还在拿哪一把旧尺，量一件已经改变的事？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20R/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16X.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16X.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04R.16X.20R/m16"
+          },
+          {
+            "no": 20,
+            "target": "04R.16X.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 45,
+      "id": "04R.16X.20X/m04",
+      "title": "被传唤的河床",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "旧塔改成水闸，河水绕了城。法庭却传唤河床为干涸作证。渔人捧来一把还带螺纹的泥。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "渔人说河记得原来的路。法官命河水到庭。工匠只好改塔为闸，把河引过法庭。"
+        }
+      ],
+      "question": "为了符合一项证明，你得让现实绕多远的路？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20X/m04"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20X/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16X.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16X.20R/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04R.16X.20X/m16"
+          },
+          {
+            "no": 20,
+            "target": "04R.16X.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 46,
+      "id": "04X.16U.20U/m04",
+      "title": "拾回王冠的孩子们",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "高塔倾倒，王冠滚进街心。国王把重建的第一道决定交给孩子。钟声唤大家回来，最先落成的是一条上学的路。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "集合钟召回了孩子们。国王请他们选出最危险的地方。小小的手刚指向塔顶，一块石头就落了下来。"
+        }
+      ],
+      "question": "让最矮的人来看这座城，会先改哪一处？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20U/m04"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16U.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16U.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04X.16U.20U/m16"
+          },
+          {
+            "no": 20,
+            "target": "04X.16U.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 47,
+      "id": "04X.16U.20R/m04",
+      "title": "散落的空白选票",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "塔楼坍塌，王把表决权交还灾民。开票时纸张一片雪白，连弃权栏也没留下一个勾。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "无人回应加冕的钟声。国王把选票交给人群。风卷着白纸穿过楼门，旧王座在身后坍成一地金箔。"
+        }
+      ],
+      "question": "把选择权还给一个人，也包括允许对方暂时不选吗？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20R/m04"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16U.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16U.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04X.16U.20R/m16"
+          },
+          {
+            "no": 20,
+            "target": "04X.16U.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 48,
+      "id": "04X.16U.20X/m04",
+      "title": "拆城人的姓名簿",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "城楼倒了。国王让拆墙人自己写工程簿。他们一人写一行，写的都是从墙那边救出了谁。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "拆墙人亲口讲了那条逃生路。国王把拆留的决定交给他们。天亮时，挡住出口的那段墙倒了。"
+        }
+      ],
+      "question": "谁亲手做过这件事，却从没签过名？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20X/m04"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20X/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16U.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16U.20R/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04X.16U.20X/m16"
+          },
+          {
+            "no": 20,
+            "target": "04X.16U.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 49,
+      "id": "04X.16R.20U/m04",
+      "title": "轮流守护的暗井",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "塔里塌出一口深井。王把井盖的钥匙交给街坊。每到换班钟响，都有人朝井下喊一声，轮到我了。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "钟声把街坊唤到塔下。国王把钥匙分给众人。第一扇暗门打开，塔里塌出一口井，外墙却严丝合缝。"
+        }
+      ],
+      "question": "如果有人来接班，哪一件事你可以先放下？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20U/m04"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16R.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16R.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04X.16R.20U/m16"
+          },
+          {
+            "no": 20,
+            "target": "04X.16R.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 50,
+      "id": "04X.16R.20R/m04",
+      "title": "拒绝加冕的影子",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "王座里裂出一道空腔。国王把王冠递给台下每个人。烛影轮流试戴，始终无人应那一声召唤。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "没人应答继位的钟。国王把王冠传到最后一排。回到手里时，它的金壳依旧发亮，内圈已碎了。"
+        }
+      ],
+      "question": "人人都能接手的东西，为什么还没有人伸手？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20R/m04"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16R.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16R.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04X.16R.20R/m16"
+          },
+          {
+            "no": 20,
+            "target": "04X.16R.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 51,
+      "id": "04X.16R.20X/m04",
+      "title": "共用裂隙的两家人",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "墙里暗裂，夜谈漏到邻家。国王把处置权还给两家。隔墙传来的第一句证词是，我们也听得见。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "两户各自讲完夜里的声音。国王让他们自己查验。两盏灯一靠近，整面墙里就亮出同一条裂缝。"
+        }
+      ],
+      "question": "你希望别人保守的秘密，对方承担了多少？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20X/m04"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20X/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16R.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16R.20R/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04X.16R.20X/m16"
+          },
+          {
+            "no": 20,
+            "target": "04X.16R.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 52,
+      "id": "04X.16X.20U/m04",
+      "title": "轮渡上的小王国",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            }
+          ],
+          "text": "瞭望塔拆成了一只渡船。国王允许船上的人轮流掌舵。归钟响起，河中央的人也算到家。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "归钟唤回摆渡人。国王把通航权交给两岸，他们把守河的木塔拆成了第一条公船。"
+        }
+      ],
+      "question": "共同生活里，哪些决定适合轮流来做？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20U/m04"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20U/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16X.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16X.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04X.16X.20U/m16"
+          },
+          {
+            "no": 20,
+            "target": "04X.16X.20U/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 53,
+      "id": "04X.16X.20R/m04",
+      "title": "始终空着的指挥席",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            }
+          ],
+          "text": "塔厅改作乐池。王把指挥棒交给全体乐手。座位坐满了，举手起拍的那个人却一直没出现。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "起拍的钟迟迟未响。王把第一拍交给每个人。旧塔的回廊于是改成了一间可以随时加入的排练室。"
+        }
+      ],
+      "question": "人人都可以开始的时候，还缺哪一个约定？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20R/m04"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20R/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20R/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16X.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16X.20X/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04X.16X.20R/m16"
+          },
+          {
+            "no": 20,
+            "target": "04X.16X.20R/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 54,
+      "id": "04X.16X.20X/m04",
+      "title": "各有一页的海关",
+      "middle": 4,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            }
+          ],
+          "text": "旧关塔变成装订坊。王将印章还给过路人。每个人自己写来处，自己决定要不要留下转身那一页。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "旅客依次讲述自己如何入境。王把最后一枚印交了出去。原本查验行李的塔楼，后来专替人装订游记。"
+        }
+      ],
+      "question": "关于你的来历，哪一页只想由你自己翻开？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20X/m04"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20X/m04"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20X/m04"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16X.20U/m04"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16X.20R/m04"
+          }
+        ],
+        "middle": [
+          {
+            "no": 16,
+            "target": "04X.16X.20X/m16"
+          },
+          {
+            "no": 20,
+            "target": "04X.16X.20X/m20"
+          }
+        ]
+      }
+    },
+    {
+      "number": 55,
+      "id": "04U.16U.20U/m20",
+      "title": "晨钟震落的王冠",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "国王规定，钟声唤到谁，谁就要走下高台。清晨第一个被叫到的是他。王冠还没摘，台阶便从顶端崩开。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "冠冕随高台坠地。晨钟把失散的卫队叫了回来。废墟里，国王下的第一道令是先清出救人的路。"
+        }
+      ],
+      "question": "一条由你亲自定下的规矩，今天叫到你了吗？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20U/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16U.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16U.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16U.20U/m04"
+          },
+          {
+            "no": 16,
+            "target": "04U.16U.20U/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 56,
+      "id": "04U.16R.20U/m20",
+      "title": "迟一拍的城防图",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "国王命人在图上标出应钟的岗哨。点名结束，城心却又答了一声。内塔只剩薄薄的墙皮，里面早已塌空。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "内塔悄悄塌空，墙外的人还看得见旗。最后的哨兵应了钟，国王循声在图上圈出了他的位置。"
+        }
+      ],
+      "question": "哪一个迟来的回答，值得你再改一次地图？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20U/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16R.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16R.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16R.20U/m04"
+          },
+          {
+            "no": 16,
+            "target": "04U.16R.20U/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 57,
+      "id": "04U.16X.20U/m20",
+      "title": "报晓的水渠",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "王令要让每户都听见晨钟。钟声召来满城的水匠，他们把旧塔的铜管接进水渠。此后水龙头也会报晓。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "旧塔改成水渠，钟声顺着管子钻进每一家。国王听见床头的水壶也在响，便把报晓推迟了一刻。"
+        }
+      ],
+      "question": "你希望消息抵达每个人，也给人留了关掉它的地方吗？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20U/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16X.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16X.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16X.20U/m04"
+          },
+          {
+            "no": 16,
+            "target": "04U.16X.20U/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 58,
+      "id": "04R.16U.20U/m20",
+      "title": "跪着的凯旋门",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "凯旋令规定，败兵不得入城。归钟偏偏叫出他们的姓名。拱门在他们面前屈膝，碎石铺平了门槛。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "凯旋门在军前倒下。归钟喊回所有士兵，守门官却只准得胜的马匹进城。"
+        }
+      ],
+      "question": "谁在一项只承认成功的约定里，被挡在了外面？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20U/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16U.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16U.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16U.20U/m04"
+          },
+          {
+            "no": 16,
+            "target": "04R.16U.20U/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 59,
+      "id": "04R.16R.20U/m20",
+      "title": "回声里的禁足令",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "禁令说，未经点名不得出门。钟声叫着一位已故的国王。每应一次，宫墙里面就落下一层砖。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "宫墙内部日渐剥落。钟声终于召回了修墙的人，城令却禁止工匠携工具入内。"
+        }
+      ],
+      "question": "你期待改变时，是否也封住了改变的入口？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20U/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16R.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16R.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16R.20U/m04"
+          },
+          {
+            "no": 16,
+            "target": "04R.16R.20U/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 60,
+      "id": "04R.16X.20U/m20",
+      "title": "专送命令的鸽楼",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "王只许信鸽向外飞。归钟一响，鸽群还是回来了。囚塔的铁栏被一格格改成了巢。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "囚塔改作鸽楼，归钟唤回第一只信鸽。它带着边地的回信，官员依照单向通行令把信原封退回。"
+        }
+      ],
+      "question": "你发出去的那些话，有没有一条可以回来的路？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20U/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16X.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16X.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16X.20U/m04"
+          },
+          {
+            "no": 16,
+            "target": "04R.16X.20U/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 61,
+      "id": "04X.16U.20U/m20",
+      "title": "众手解开的城结",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "王把拆留的权利交给住户。集合钟喊齐了全街的人，大家各解开一根绳，悬在巷口的木楼轻轻散了。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "木楼坠下，堵住巷口。钟声唤齐了住户。国王解开斧柄上的金绳，把拆楼的决定交给了他们。"
+        }
+      ],
+      "question": "有哪一个结，只需每个人松开自己手里的一点？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20U/m20"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16U.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16U.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16U.20U/m04"
+          },
+          {
+            "no": 16,
+            "target": "04X.16U.20U/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 62,
+      "id": "04X.16R.20U/m20",
+      "title": "藏在掌心的余震",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "王印分给众人。点名钟响，每只手都举起来。印面上山河无恙，掌心却能感到铜壳里面仍在碎。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "大印的内芯裂了。国王应钟走下高台，把尚且温热的碎片一枚枚放进街坊掌心。"
+        }
+      ],
+      "question": "被交到你手里的权力，也带着什么未了的震动？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20U/m20"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16R.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16R.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16R.20U/m04"
+          },
+          {
+            "no": 16,
+            "target": "04X.16R.20U/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 63,
+      "id": "04X.16X.20U/m20",
+      "title": "无人独有的天文钟",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "U"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "国王把校时权交给街坊。报晓钟召来渔夫、面包师和守夜人。旧塔改成一座同时指着三种清晨的钟。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "U"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "旧塔改成了天文钟。第一声晨钟把刚睡下的守夜人也喊醒了。校时的钥匙从此分给了每条街。"
+        }
+      ],
+      "question": "同一个日子里，谁的清晨和你的相隔最远？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20U/m20"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20U/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16X.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16X.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16X.20U/m04"
+          },
+          {
+            "no": 16,
+            "target": "04X.16X.20U/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 64,
+      "id": "04U.16U.20R/m20",
+      "title": "等不到赦令的雪",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "国王答应初雪时复审。雪下到第三天，宣读的钟仍未响。白色的屋顶终于承受不住，倒进审判庭。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "雪压垮了审判庭，赦免钟埋在梁下。国王命人在城门上抄出判词，让回家的人不用再等钟响。"
+        }
+      ],
+      "question": "一项迟到的许可，能不能换一种方式抵达？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20R/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16U.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16U.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16U.20R/m04"
+          },
+          {
+            "no": 16,
+            "target": "04U.16U.20R/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 65,
+      "id": "04U.16R.20R/m20",
+      "title": "印在雪上的缺席者",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "王命清晨点齐守夜人。唯独北塔无人应答。雪地上的脚印停在门前，完好的门后已经塌空一整层楼。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "北塔悄悄塌去一层。点名册里恰好漏掉了那一班人。国王下令沿雪地的脚印重新数一遍。"
+        }
+      ],
+      "question": "一张没有缺项的表，还可能漏掉谁？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20R/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16R.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16R.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16R.20R/m04"
+          },
+          {
+            "no": 16,
+            "target": "04U.16R.20R/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 66,
+      "id": "04U.16X.20R/m20",
+      "title": "没等到名字的花圃",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "国王要为这座塔选一位英雄的名字。唱名人把那页空了下来。春天，旧塔的基座成了无名花圃。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "哨塔基座已经改作花圃。落成礼上没人应那个旧军衔，国王索性准许花圃一直没有名字。"
+        }
+      ],
+      "question": "迟迟找不到合适的称呼，妨碍它生长了吗？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20R/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16X.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04U.16X.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16X.20R/m04"
+          },
+          {
+            "no": 16,
+            "target": "04U.16X.20R/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 67,
+      "id": "04R.16U.20R/m20",
+      "title": "迟到的准拆令",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "城法规定，危楼只有听到批复钟方可拆除。那声钟没有响。正午时，高楼自行完成了最后一道手续。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "危楼轰然倒地。请示的钟依旧无回音。官员赶来，先给瓦砾开了张擅自倒塌的罚单。"
+        }
+      ],
+      "question": "哪一件已经发生的事，你还在等它获准？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20R/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16U.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16U.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16U.20R/m04"
+          },
+          {
+            "no": 16,
+            "target": "04R.16U.20R/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 68,
+      "id": "04R.16R.20R/m20",
+      "title": "永远合格的空壳",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "城规只查有人投诉的地方。求援钟的绳子早就断了。塔皮没有动，楼心一寸寸沉入地底。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "塔腹坍空，验收钟也失了声。官员勾掉「有人反对」一栏，宣布全票通过。"
+        }
+      ],
+      "question": "一种检查方法会把哪些失败也记成成功？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20R/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16R.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16R.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16R.20R/m04"
+          },
+          {
+            "no": 16,
+            "target": "04R.16R.20R/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 69,
+      "id": "04R.16X.20R/m20",
+      "title": "尚在服刑的风车",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "旧法判这座塔终身禁足。改判的钟一直未响。石匠把它改成风车，脚下没动，双臂却转了一生。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "囚塔改作风车。赦免它的钟已被拆去。官署每年仍来一次，确认它没有离开原地。"
+        }
+      ],
+      "question": "你已经走得很远了，哪一张旧记录还把你留在原地？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20R/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16X.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04R.16X.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16X.20R/m04"
+          },
+          {
+            "no": 16,
+            "target": "04R.16X.20R/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 70,
+      "id": "04X.16U.20R/m20",
+      "title": "无人签收的天花板",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "国王把屋子的去留交还住户。开会时，一个名字漏读了。众人刚离席，那人床顶的天花板塌了。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "天花板砸碎了长桌。点名时没有人敢回答。国王把重建簿交给住户，先让他们决定在哪里开会。"
+        }
+      ],
+      "question": "参与一次决定之前，谁需要先有一处安全的座位？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20R/m20"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16U.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16U.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16U.20R/m04"
+          },
+          {
+            "no": 16,
+            "target": "04X.16U.20R/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 71,
+      "id": "04X.16R.20R/m20",
+      "title": "没人来领的回声井",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "王把井口交还村落。大家试着喊了一遍自己的名字，井底没有回声。井壁仍圆，深处却塌了一半。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "井道暗中塌陷，喊下去的话都没有回来。国王把封井的决定交还每天在这里提水的人。"
+        }
+      ],
+      "question": "当你听不见回声，谁最熟悉这里原来的深度？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20R/m20"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16R.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16R.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16R.20R/m04"
+          },
+          {
+            "no": 16,
+            "target": "04X.16R.20R/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 72,
+      "id": "04X.16X.20R/m20",
+      "title": "忘记打烊的车站",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "R"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "王把关门的时辰交给旅客。末班的铃一直没响。旧城楼就这样成了一间通宵的候车室。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "R"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "关楼变成了车站，末班铃却再没装上。站长把最后一班车何时开，交给车上还在等人的乘客。"
+        }
+      ],
+      "question": "一个人愿意等，是否也能替其他人决定等多久？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20R/m20"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20R/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20R/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16X.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "X",
+            "target": "04X.16X.20X/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16X.20R/m04"
+          },
+          {
+            "no": 16,
+            "target": "04X.16X.20R/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 73,
+      "id": "04U.16U.20X/m20",
+      "title": "供词末尾的落石",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "国王命人念出定罪书。法官改请囚犯讲完最后一夜。他说到「第三块石头」时，那块石头从塔顶掉了下来。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "塔顶落石。法官把定罪书翻过来，请守卫画出当时的站位。国王看完，命人封起那条危险的路。"
+        }
+      ],
+      "question": "允许当事人把话讲完，哪一处细节可能改变判断？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20X/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20X/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16U.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16U.20R/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16U.20X/m04"
+          },
+          {
+            "no": 16,
+            "target": "04U.16U.20X/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 74,
+      "id": "04U.16R.20X/m20",
+      "title": "隔墙作证的耳朵",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "国王要求查清夜里的异响。法官交出木槌，把耳朵贴在墙上。金漆后面，整排石阶正在慢慢崩解。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "楼梯在墙内断了。法官请每天走这条路的人描述脚下的声音，国王据此定下了新的巡查路线。"
+        }
+      ],
+      "question": "哪一种日常经验，值得被当作证据来听？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20X/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04U.16X.20X/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16R.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16R.20R/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16R.20X/m04"
+          },
+          {
+            "no": 16,
+            "target": "04U.16R.20X/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 75,
+      "id": "04U.16X.20X/m20",
+      "title": "把海带回来的贝壳厅",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "U"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "国王要为失踪的船立碑。水手家人请他听一遍潮声。旧塔的穹顶便被翻成了一枚朝海的贝壳。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "U"
+            }
+          ],
+          "text": "塔顶改成听潮的贝壳厅。家属在这里轮流讲述失踪的船。国王许诺每年留一天，只听他们说。"
+        }
+      ],
+      "question": "想起一个人时，你更愿意留住他生活里的哪一种声音？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20X/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04U.16U.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04U.16R.20X/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04U.16X.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04U.16X.20R/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04U.16X.20X/m04"
+          },
+          {
+            "no": 16,
+            "target": "04U.16X.20X/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 76,
+      "id": "04R.16U.20X/m20",
+      "title": "审判席下的断梁",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "王令禁止被告抬头。法官走下高台，蹲在被告的位置。两人一同看见审判席下的横梁断成两截。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "长梁折断，法官坐到了被告旁边。听完他的陈述，书记官仍以「擅自靠近法官」添了一条罪名。"
+        }
+      ],
+      "question": "若换到另一个人的高度，你最先会看见什么？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20X/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16U.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20X/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16U.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16U.20R/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16U.20X/m04"
+          },
+          {
+            "no": 16,
+            "target": "04R.16U.20X/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 77,
+      "id": "04R.16R.20X/m20",
+      "title": "全票通过的裂纹",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "王令要所有人意见一致。法官请每个人讲自己的所见。墙面一丝裂纹也没有，里面却传出九种碎裂声。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "墙心裂开，九户人家各自讲了一种声音。记录官照章删去差异，卷宗上只剩一个「响」字。"
+        }
+      ],
+      "question": "一份过于整齐的总结，舍掉了你说的哪一句？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20X/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16R.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04R.16X.20X/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16R.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16R.20R/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16R.20X/m04"
+          },
+          {
+            "no": 16,
+            "target": "04R.16R.20X/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 78,
+      "id": "04R.16X.20X/m20",
+      "title": "禁书的朗读室",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "R"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "城中禁止藏书。审判官请被告背出禁书的第一段。许多人接了下去，旧监塔从此成了一间朗读室。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "R"
+            }
+          ],
+          "text": "监塔改成了朗读室。读者各自讲述曾经藏过的书。官员听完，依照旧法把所有书架锁了起来。"
+        }
+      ],
+      "question": "无法保留原物时，你还记得其中哪一小段？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20X/m20"
+          },
+          {
+            "no": 4,
+            "state": "X",
+            "target": "04X.16X.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04R.16U.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04R.16R.20X/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04R.16X.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04R.16X.20R/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04R.16X.20X/m04"
+          },
+          {
+            "no": 16,
+            "target": "04R.16X.20X/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 79,
+      "id": "04X.16U.20X/m20",
+      "title": "撤去主席的圆厅",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "U"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "U"
+            }
+          ],
+          "text": "国王把议程交给全场。证人请听众坐到自己身边。最后一个人走下高台，空席连同台基一起塌了。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "U"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "高台断裂，所有人坐回地面。证人主持了余下的听证。国王把决定何时散会的手铃也交给了她。"
+        }
+      ],
+      "question": "撤掉一个高低之分以后，还有哪一项权力需要重新分配？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16U.20X/m20"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16U.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20X/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16U.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16U.20R/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16U.20X/m04"
+          },
+          {
+            "no": 16,
+            "target": "04X.16U.20X/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 80,
+      "id": "04X.16R.20X/m20",
+      "title": "一座城的腹语",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "R"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "R"
+            }
+          ],
+          "text": "城印归各家共有。住户轮流把夜里听见的声音学给邻居听。拼在一起，才听出整座城在地底开裂。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "R"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "城基在暗处开裂。每家都讲了自己听见的那一小段。王把划定险区的笔交给众人，所有手指都落向同一处。"
+        }
+      ],
+      "question": "你的那一小段经验，要和谁的放在一起才听得清？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16R.20X/m20"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16R.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "X",
+            "target": "04X.16X.20X/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16R.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16R.20R/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16R.20X/m04"
+          },
+          {
+            "no": 16,
+            "target": "04X.16R.20X/m16"
+          }
+        ]
+      }
+    },
+    {
+      "number": 81,
+      "id": "04X.16X.20X/m20",
+      "title": "可供改写的故乡",
+      "middle": 20,
+      "members": [
+        {
+          "no": 4,
+          "state": "X"
+        },
+        {
+          "no": 16,
+          "state": "X"
+        },
+        {
+          "no": 20,
+          "state": "X"
+        }
+      ],
+      "readings": [
+        {
+          "direction": "A",
+          "order": [
+            {
+              "no": 4,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 16,
+              "state": "X"
+            }
+          ],
+          "text": "国王交还了为街巷命名的权利。归人讲出各自记得的故乡。旧塔砖被磨成活字，每个清晨都能重排一座城。"
+        },
+        {
+          "direction": "B",
+          "order": [
+            {
+              "no": 16,
+              "state": "X"
+            },
+            {
+              "no": 20,
+              "state": "X"
+            },
+            {
+              "no": 4,
+              "state": "X"
+            }
+          ],
+          "text": "倒塔的石块成了活字。归人各自排出记忆中的故乡。最后一枚盖在地图上的印，由国王交给了明天才回来的人。"
+        }
+      ],
+      "question": "如果故乡可以添一行字，你想为谁留白？",
+      "title_origin": "new",
+      "links": {
+        "state": [
+          {
+            "no": 4,
+            "state": "U",
+            "target": "04U.16X.20X/m20"
+          },
+          {
+            "no": 4,
+            "state": "R",
+            "target": "04R.16X.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "U",
+            "target": "04X.16U.20X/m20"
+          },
+          {
+            "no": 16,
+            "state": "R",
+            "target": "04X.16R.20X/m20"
+          },
+          {
+            "no": 20,
+            "state": "U",
+            "target": "04X.16X.20U/m20"
+          },
+          {
+            "no": 20,
+            "state": "R",
+            "target": "04X.16X.20R/m20"
+          }
+        ],
+        "middle": [
+          {
+            "no": 4,
+            "target": "04X.16X.20X/m04"
+          },
+          {
+            "no": 16,
+            "target": "04X.16X.20X/m16"
+          }
+        ]
+      }
+    }
+  ],
+  "scene_study": {
+    "oracle_id": "04U.16R.20U/m16",
+    "direction": "A",
+    "views": [
+      {
+        "lens": "城志",
+        "moments": {
+          "前兆": "门楣上，两行王命挤在同一块石头上。",
+          "发生": "守门人伸手去接，手里落满了「不」字的碎屑。",
+          "余响": "关门的时辰被刮掉了。门闩还在，门里门外都能摸到。"
+        }
+      },
+      {
+        "lens": "天候",
+        "moments": {
+          "前兆": "晚霞爬过城墙。影子先被关在了门外。",
+          "发生": "雷没有劈向塔尖。它沿着石头里的一行字横着走。",
+          "余响": "雨停了。两道水印里，只有一道还能读出字来。"
+        }
+      },
+      {
+        "lens": "回声",
+        "moments": {
+          "前兆": "点名册最后一格空着，笔尖悬在纸上。",
+          "发生": "落字的细响里，有人隔门答了一声「到」。",
+          "余响": "守门人把那一声写回名册，笔尖戳破了最后一页。"
+        }
+      }
+    ]
+  },
+  "outside_example": {
+    "title": "向雨借火的人",
+    "order": [
+      {
+        "no": 9,
+        "state": "U"
+      },
+      {
+        "no": 12,
+        "state": "X"
+      },
+      {
+        "no": 17,
+        "state": "U"
+      }
+    ],
+    "text": "提灯的隐士向过路人借火。那人没有火种，只把伞倒过来，接了半伞雨。云一开，水里亮起一颗星。隐士端着它，走完了最黑的那段路。",
+    "reverse_text": "一颗星落在水洼里。路人把伞倒过来，连水一同舀起。走到半山，向他借火的那个人，原来就是守灯的隐士。",
+    "question": "你想借到的那点光，还可能以什么样子来到手里？"
+  }
+}
